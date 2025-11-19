@@ -75,21 +75,36 @@ XAI_API_KEY=your_xai_api_key_here
 - **Anthropic API Key**: [Anthropic Console](https://console.anthropic.com/)에서 발급
 - **xAI API Key**: [xAI Console](https://console.x.ai/)에서 발급
 
-### 4. 프롬프트 작성
-
-`wright_blog.md` 파일을 열고 생성하고 싶은 블로그 글의 주제나 방향을 작성하세요.
-
 ## 사용 방법
 
-### 기본 실행
+### 방법 1: 대화형 모드 (권장)
 
 ```bash
 python main.py
 ```
 
-실행 결과:
-- `output/posts/` 폴더에 최종 블로그 포스트 생성
-- `output/images/` 폴더에 생성된 이미지 저장
+실행하면 블로그 주제를 입력하라는 메시지가 표시됩니다:
+```
+📝 블로그 글을 작성할 주제나 제시어를 입력하세요:
+   (예: 파이썬으로 웹 크롤링하는 방법, 건강한 아침 식사 레시피)
+
+>>> 파이썬으로 웹 크롤링하는 방법
+```
+
+### 방법 2: 명령줄 인자 전달
+
+```bash
+# --topic 옵션 사용
+python main.py --topic "파이썬으로 웹 크롤링하는 방법"
+
+# -t 단축 옵션 사용
+python main.py -t "건강한 아침 식사 레시피"
+```
+
+### 실행 결과
+
+- `output/posts/` 폴더에 최종 블로그 포스트 생성 (Markdown)
+- `output/images/` 폴더에 생성된 이미지 저장 (PNG)
 
 ### 개별 모듈 테스트
 

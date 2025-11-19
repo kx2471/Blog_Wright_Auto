@@ -4,6 +4,7 @@ Blog Auto Posting System - Main Entry Point
 """
 import sys
 import io
+import argparse
 from pathlib import Path
 from datetime import datetime
 from config import Config
@@ -30,8 +31,37 @@ def print_section(title: str):
     print(f"{'─' * 60}")
 
 
-def main():
-    """메인 실행 함수"""
+def get_user_topic(topic_arg: str = None) -> str:
+    """
+    사용자로부터 블로그 주제/제시어를 입력받습니다.
+
+    Args:
+        topic_arg: 명령줄 인자로 전달된 주제 (옵션)
+
+    Returns:
+        str: 블로그 주제/제시어
+    """
+    if topic_arg:
+        return topic_arg
+
+    print("\n📝 블로그 글을 작성할 주제나 제시어를 입력하세요:")
+    print("   (예: 파이썬으로 웹 크롤링하는 방법, 건강한 아침 식사 레시피)")
+    print()
+    topic = input(">>> ").strip()
+
+    if not topic:
+        raise ValueError("주제를 입력하지 않았습니다.")
+
+    return topic
+
+
+def main(topic: str = None):
+    """
+    메인 실행 함수
+
+    Args:
+        topic: 블로그 주제/제시어 (옵션)
+    """
     try:
         print_banner()
 
@@ -39,17 +69,33 @@ def main():
         print_section("Step 0: 환경 설정 검증")
         Config.validate()
         print("✓ 환경 설정 검증 완료")
-        print(f"  - 프롬프트 파일: {Config.PROMPT_FILE}")
         print(f"  - 출력 디렉토리: {Config.OUTPUT_DIR}")
         print(f"  - Claude 모델: {Config.CLAUDE_MODEL}")
         print(f"  - Grok 모델: {Config.GROK_MODEL}")
+
+        # 사용자로부터 주제 입력받기
+        user_topic = get_user_topic(topic)
+        print(f"\n💡 입력된 주제: {user_topic}")
 
         # Step 1: 글 작성 (Content Generation)
         print_section("Step 1: 블로그 콘텐츠 생성")
         content_generator = ContentGenerator()
 
-        # 프롬프트 로드
-        prompt = content_generator.load_prompt()
+        # 제시어를 기반으로 블로그 글 작성 프롬프트 생성
+        prompt = f"""다음 주제로 블로그 글을 작성해주세요:
+
+주제: {user_topic}
+
+블로그 글 작성 요구사항:
+1. 한국어로 작성
+2. 독자가 이해하기 쉽게 설명
+3. 구체적인 예시나 팁 포함
+4. 2000자 이상으로 충분히 상세하게 작성
+5. 적절한 문단 나누기와 제목 사용
+6. 실용적이고 유용한 정보 제공
+
+위 주제에 맞는 블로그 글을 작성해주세요."""
+
         print(f"  프롬프트 길이: {len(prompt)} 문자")
 
         # 콘텐츠 생성
@@ -130,5 +176,27 @@ def main():
 
 
 if __name__ == "__main__":
-    exit_code = main()
+    parser = argparse.ArgumentParser(
+        description="AI 기반 블로그 자동 포스팅 시스템",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+사용 예시:
+  # 대화형 모드 (주제 입력 받기)
+  python main.py
+
+  # 명령줄 인자로 주제 전달
+  python main.py --topic "파이썬으로 웹 크롤링하는 방법"
+  python main.py -t "건강한 아침 식사 레시피"
+        """
+    )
+
+    parser.add_argument(
+        "-t", "--topic",
+        type=str,
+        help="블로그 글을 작성할 주제나 제시어"
+    )
+
+    args = parser.parse_args()
+
+    exit_code = main(topic=args.topic)
     sys.exit(exit_code)
