@@ -3,10 +3,15 @@ Blog Auto Posting System - Main Entry Point
 블로그 글 작성부터 이미지 생성, 콘텐츠 병합까지 전체 워크플로우를 실행합니다.
 """
 import sys
+import io
 from pathlib import Path
 from datetime import datetime
 from config import Config
 from modules import ContentGenerator, ImageGenerator, ContentAssembler
+
+# Windows 콘솔 UTF-8 인코딩 설정
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8')
 
 
 def print_banner():

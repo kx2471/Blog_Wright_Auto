@@ -24,8 +24,8 @@ class Config:
     POST_DIR = OUTPUT_DIR / "posts"
 
     # Model Settings
-    CLAUDE_MODEL = "claude-3-haiku-20240307"
-    GROK_MODEL = "grok-2-vision-1212"
+    CLAUDE_MODEL = "claude-haiku-4-5-20251001"
+    GROK_MODEL = "grok-2-image-1212"
 
     # Image Generation Settings
     NUM_IMAGES = 2

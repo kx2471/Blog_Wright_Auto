@@ -119,10 +119,9 @@ PROMPT2: [두 번째 이미지 프롬프트]
 
                 # Grok API 호출하여 이미지 생성
                 response = self.grok_client.images.generate(
-                    model="grok-2-vision-1212",
+                    model=Config.GROK_MODEL,
                     prompt=prompt,
-                    n=1,
-                    size="1024x1024"
+                    n=1
                 )
 
                 # 생성된 이미지 URL 가져오기
